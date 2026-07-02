@@ -1,0 +1,448 @@
+/* ============================================================
+   ParceiriasPage.css — B2B Lead Capture Page
+   ============================================================ */
+
+/* ── Page wrapper ── */
+.parceria-page {
+  min-height: 100dvh;
+  background: #062F3D;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ── Grain ── */
+.parceria-page__grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.05'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 200px;
+  opacity: 0.6;
+  mix-blend-mode: overlay;
+}
+
+/* ── Background decorative circle ── */
+.parceria-page__deco {
+  position: fixed;
+  width: 900px;
+  height: 900px;
+  border-radius: 50%;
+  top: -200px;
+  right: -200px;
+  background: radial-gradient(circle, rgba(167, 177, 75, 0.05) 0%, transparent 65%);
+  border: 1px solid rgba(167, 177, 75, 0.04);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.parceria-page__deco2 {
+  position: fixed;
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  bottom: -150px;
+  left: -100px;
+  background: radial-gradient(circle, rgba(182, 69, 36, 0.06) 0%, transparent 65%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── Back button ── */
+.parceria-back {
+  position: fixed;
+  top: 1.8rem;
+  left: 3rem;
+  z-index: 100;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-body);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(243, 234, 220, 0.5);
+  text-decoration: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: color 0.25s ease;
+  padding: 0;
+}
+
+.parceria-back:hover {
+  color: #F3EADC;
+}
+
+.parceria-back-arrow {
+  font-size: 0.9rem;
+  transition: transform 0.25s ease;
+}
+
+.parceria-back:hover .parceria-back-arrow {
+  transform: translateX(-4px);
+}
+
+/* ── Inner layout ── */
+.parceria-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 8rem 4rem 6rem;
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 6rem;
+  align-items: start;
+  min-height: 100dvh;
+}
+
+/* ── Left column — brand pitch ── */
+.parceria-pitch {
+  position: sticky;
+  top: 8rem;
+}
+
+.parceria-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-family: var(--font-body);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: #A7B14B;
+  margin-bottom: 2rem;
+}
+
+.parceria-eyebrow-line {
+  width: 24px;
+  height: 1px;
+  background: #A7B14B;
+}
+
+.parceria-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 5vw, 4.5rem);
+  letter-spacing: 0.04em;
+  line-height: 1.0;
+  color: #F3EADC;
+  margin: 0 0 1.8rem;
+}
+
+.parceria-title-accent {
+  color: #B64524;
+}
+
+.parceria-divider {
+  width: 36px;
+  height: 2px;
+  background: #B64524;
+  margin-bottom: 1.8rem;
+}
+
+.parceria-body {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  line-height: 1.85;
+  color: rgba(243, 234, 220, 0.6);
+  margin-bottom: 2.5rem;
+  max-width: 42ch;
+}
+
+/* ── Benefit list ── */
+.parceria-benefits {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.parceria-benefit {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  color: rgba(243, 234, 220, 0.65);
+}
+
+.parceria-benefit-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #A7B14B;
+  flex-shrink: 0;
+}
+
+/* ── Brand mark ── */
+.parceria-brand-mark {
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(243, 234, 220, 0.06);
+}
+
+.parceria-brand-name {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  letter-spacing: 0.1em;
+  color: rgba(243, 234, 220, 0.2);
+}
+
+/* ── Right column — form card ── */
+.parceria-form-wrap {
+  background: rgba(243, 234, 220, 0.04);
+  border: 1px solid rgba(243, 234, 220, 0.08);
+  padding: 3rem;
+}
+
+.parceria-form-header {
+  margin-bottom: 2.5rem;
+}
+
+.parceria-form-title {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  letter-spacing: 0.06em;
+  color: #F3EADC;
+  margin: 0 0 0.5rem;
+}
+
+.parceria-form-subtitle {
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  color: rgba(243, 234, 220, 0.45);
+  letter-spacing: 0.02em;
+}
+
+/* ── Form fields ── */
+.parceria-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+}
+
+.parceria-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.parceria-field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.2rem;
+}
+
+.parceria-label {
+  font-family: var(--font-body);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(243, 234, 220, 0.5);
+}
+
+.parceria-label span {
+  color: #B64524;
+  margin-left: 2px;
+}
+
+.parceria-input,
+.parceria-select,
+.parceria-textarea {
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  color: #F3EADC;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(243, 234, 220, 0.1);
+  padding: 0.85rem 1rem;
+  outline: none;
+  transition: border-color 0.25s ease, background 0.25s ease;
+  -webkit-appearance: none;
+  border-radius: 0;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.parceria-input::placeholder,
+.parceria-textarea::placeholder {
+  color: rgba(243, 234, 220, 0.2);
+}
+
+.parceria-input:focus,
+.parceria-select:focus,
+.parceria-textarea:focus {
+  border-color: rgba(167, 177, 75, 0.5);
+  background: rgba(167, 177, 75, 0.04);
+}
+
+.parceria-select {
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='rgba(243,234,220,0.3)' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  padding-right: 2.5rem;
+}
+
+.parceria-select option {
+  background: #062F3D;
+  color: #F3EADC;
+}
+
+.parceria-textarea {
+  resize: vertical;
+  min-height: 110px;
+  line-height: 1.6;
+}
+
+/* ── Checkbox group ── */
+.parceria-checkboxes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+}
+
+.parceria-checkbox-item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  cursor: pointer;
+}
+
+.parceria-checkbox-item input[type="checkbox"] {
+  width: 14px;
+  height: 14px;
+  accent-color: #A7B14B;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.parceria-checkbox-item span {
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  color: rgba(243, 234, 220, 0.6);
+  line-height: 1.3;
+}
+
+/* ── Submit button ── */
+.parceria-submit {
+  margin-top: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.parceria-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  width: 100%;
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #062F3D;
+  background: #F3EADC;
+  border: none;
+  padding: 1.1rem 2rem;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: background 0.25s ease, transform 0.2s ease;
+}
+
+.parceria-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(105deg, transparent 0%, rgba(255,255,255,0.4) 50%, transparent 100%);
+  transition: left 0.5s ease;
+}
+
+.parceria-btn:hover::before { left: 140%; }
+.parceria-btn:hover { background: #fff; transform: translateY(-1px); }
+
+.parceria-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.parceria-btn-icon { font-size: 1rem; }
+
+.parceria-privacy {
+  font-family: var(--font-body);
+  font-size: 0.62rem;
+  color: rgba(243, 234, 220, 0.3);
+  text-align: center;
+  line-height: 1.5;
+}
+
+/* ── Success state ── */
+.parceria-success {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1.2rem;
+  padding: 3rem 1rem;
+}
+
+.parceria-success-icon {
+  font-size: 3rem;
+}
+
+.parceria-success-title {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  letter-spacing: 0.06em;
+  color: #F3EADC;
+}
+
+.parceria-success-body {
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  color: rgba(243, 234, 220, 0.55);
+  line-height: 1.7;
+  max-width: 36ch;
+}
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+  .parceria-inner {
+    grid-template-columns: 1fr;
+    padding: 7rem 2rem 4rem;
+    gap: 3rem;
+  }
+
+  .parceria-pitch {
+    position: static;
+  }
+
+  .parceria-back {
+    left: 1.5rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .parceria-field-row {
+    grid-template-columns: 1fr;
+  }
+
+  .parceria-form-wrap {
+    padding: 2rem 1.5rem;
+  }
+
+  .parceria-checkboxes {
+    grid-template-columns: 1fr;
+  }
+}

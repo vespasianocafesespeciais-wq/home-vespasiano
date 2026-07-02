@@ -1,0 +1,207 @@
+/* ============================================================
+   ProcessSection.css — 5-step production process
+   ============================================================ */
+
+.process {
+  position: relative;
+  background: #062F3D;
+  padding: 8rem 4rem;
+  overflow: hidden;
+}
+
+.process__grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.05'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 200px;
+  opacity: 0.6;
+  mix-blend-mode: overlay;
+}
+
+.process__inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+.process__header {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: end;
+  margin-bottom: 6rem;
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.process--on .process__header {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.process__eyebrow {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: #A7B14B;
+  margin-bottom: 1rem;
+}
+
+.process__title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  letter-spacing: 0.04em;
+  line-height: 1.05;
+  color: #F3EADC;
+  margin: 0;
+}
+
+.process__subtitle {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  line-height: 1.8;
+  color: rgba(243, 234, 220, 0.55);
+  max-width: 38ch;
+  align-self: end;
+}
+
+/* ── Steps grid ── */
+.process__steps {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0;
+  position: relative;
+}
+
+/* connector line */
+.process__steps::before {
+  content: '';
+  position: absolute;
+  top: 28px;
+  left: calc(10% + 14px);
+  right: calc(10% + 14px);
+  height: 1px;
+  background: rgba(243, 234, 220, 0.1);
+}
+
+.process__step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 0 1rem;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.process__step:nth-child(1) { transition-delay: 0s; }
+.process__step:nth-child(2) { transition-delay: 0.12s; }
+.process__step:nth-child(3) { transition-delay: 0.24s; }
+.process__step:nth-child(4) { transition-delay: 0.36s; }
+.process__step:nth-child(5) { transition-delay: 0.48s; }
+
+.process--on .process__step {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.process__step-icon {
+  width: 56px;
+  height: 56px;
+  border: 1px solid rgba(167, 177, 75, 0.3);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #A7B14B;
+  margin-bottom: 1.5rem;
+  position: relative;
+  z-index: 1;
+  background: #062F3D;
+  transition: border-color 0.3s ease, background 0.3s ease;
+}
+
+.process__step:hover .process__step-icon {
+  border-color: #A7B14B;
+  background: rgba(167, 177, 75, 0.08);
+}
+
+.process__step-num {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  width: 18px;
+  height: 18px;
+  background: #B64524;
+  border-radius: 50%;
+  font-family: var(--font-body);
+  font-size: 0.5rem;
+  font-weight: 700;
+  color: #F3EADC;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.process__step-title {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  letter-spacing: 0.06em;
+  color: #F3EADC;
+  margin-bottom: 0.5rem;
+}
+
+.process__step-desc {
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  line-height: 1.65;
+  color: rgba(243, 234, 220, 0.45);
+  max-width: 16ch;
+  margin: 0 auto;
+}
+
+/* ── Responsive ── */
+@media (max-width: 1024px) {
+  .process__steps {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2.5rem;
+  }
+
+  .process__steps::before {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .process {
+    padding: 5rem 1.5rem;
+  }
+
+  .process__header {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    margin-bottom: 4rem;
+  }
+
+  .process__steps {
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .process__steps {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}

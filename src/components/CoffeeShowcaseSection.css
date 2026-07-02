@@ -1,0 +1,454 @@
+/* ============================================================
+   CoffeeShowcaseSection.css — GSAP Pinned Scroll Showcase
+   ============================================================ */
+
+/* ── Outer wrapper (GSAP pins this) ── */
+.cs-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+/* ── Sticky stage ── */
+.cs-stage {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+/* ── Panel base ── */
+.cs-panel {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  will-change: opacity, transform;
+}
+
+/* ── Panel themes ── */
+.cs-panel--navy {
+  background: #062F3D;
+}
+
+.cs-panel--terra {
+  background: #7a2a10;
+  background: linear-gradient(135deg, #7a2a10 0%, #B64524 100%);
+}
+
+.cs-panel--cream {
+  background: #F3EADC;
+}
+
+/* ── Grain overlay per panel ── */
+.cs-panel__grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.05'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 200px;
+  opacity: 0.5;
+  mix-blend-mode: overlay;
+}
+
+/* ── Left: image column ── */
+.cs-panel__img-col {
+  position: relative;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 3;
+  padding: 5rem 3rem 5rem 5rem;
+}
+
+.cs-panel__img-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 360px;
+  aspect-ratio: 3 / 4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cs-panel__img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 30px 60px rgba(0, 0, 0, 0.35));
+  will-change: transform;
+}
+
+.cs-panel__img-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 1rem;
+  border: 1px dashed rgba(255, 255, 255, 0.15);
+  border-radius: 2px;
+}
+
+.cs-panel--cream .cs-panel__img-placeholder {
+  border-color: rgba(6, 47, 61, 0.15);
+}
+
+.cs-panel__img-placeholder-emoji {
+  font-size: 4rem;
+  opacity: 0.4;
+}
+
+.cs-panel__img-placeholder-name {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  letter-spacing: 0.08em;
+  opacity: 0.4;
+  text-align: center;
+  padding: 0 1rem;
+}
+
+.cs-panel--navy .cs-panel__img-placeholder-name,
+.cs-panel--terra .cs-panel__img-placeholder-name {
+  color: #F3EADC;
+}
+
+.cs-panel--cream .cs-panel__img-placeholder-name {
+  color: #062F3D;
+}
+
+/* ── Decorative background circle ── */
+.cs-panel__deco-circle {
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  left: -100px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.cs-panel--navy .cs-panel__deco-circle {
+  background: radial-gradient(circle, rgba(167, 177, 75, 0.06) 0%, transparent 70%);
+  border: 1px solid rgba(167, 177, 75, 0.05);
+}
+
+.cs-panel--terra .cs-panel__deco-circle {
+  background: radial-gradient(circle, rgba(243, 234, 220, 0.06) 0%, transparent 70%);
+  border: 1px solid rgba(243, 234, 220, 0.05);
+}
+
+.cs-panel--cream .cs-panel__deco-circle {
+  background: radial-gradient(circle, rgba(6, 47, 61, 0.05) 0%, transparent 70%);
+  border: 1px solid rgba(6, 47, 61, 0.04);
+}
+
+/* ── Right: text column ── */
+.cs-panel__text-col {
+  position: relative;
+  z-index: 3;
+  padding: 5rem 5rem 5rem 3rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.2rem;
+}
+
+/* ── Color helpers ── */
+.cs-panel--navy .cs-text-light { color: rgba(243, 234, 220, 0.5); }
+.cs-panel--navy .cs-text-main  { color: #F3EADC; }
+.cs-panel--navy .cs-text-accent{ color: #A7B14B; }
+.cs-panel--navy .cs-text-body  { color: rgba(243, 234, 220, 0.65); }
+.cs-panel--navy .cs-tag        { background: rgba(243,234,220,0.08); color: rgba(243,234,220,0.7); }
+.cs-panel--navy .cs-btn        { background: #F3EADC; color: #062F3D; }
+.cs-panel--navy .cs-btn:hover  { background: #fff; }
+.cs-panel--navy .cs-divider    { background: #A7B14B; }
+.cs-panel--navy .cs-wheel-ring { stroke: rgba(167,177,75,0.2); }
+.cs-panel--navy .cs-wheel-fill { stroke: #A7B14B; }
+.cs-panel--navy .cs-wheel-text { fill: rgba(243,234,220,0.6); }
+.cs-panel--navy .cs-wheel-center { fill: rgba(243,234,220,0.08); stroke: rgba(167,177,75,0.2); }
+
+.cs-panel--terra .cs-text-light { color: rgba(243, 234, 220, 0.5); }
+.cs-panel--terra .cs-text-main  { color: #F3EADC; }
+.cs-panel--terra .cs-text-accent{ color: #F3EADC; }
+.cs-panel--terra .cs-text-body  { color: rgba(243, 234, 220, 0.7); }
+.cs-panel--terra .cs-tag        { background: rgba(243,234,220,0.12); color: rgba(243,234,220,0.8); border-color: rgba(243,234,220,0.2); }
+.cs-panel--terra .cs-btn        { background: #F3EADC; color: #B64524; }
+.cs-panel--terra .cs-btn:hover  { background: #fff; }
+.cs-panel--terra .cs-divider    { background: rgba(243,234,220,0.5); }
+.cs-panel--terra .cs-wheel-ring { stroke: rgba(243,234,220,0.2); }
+.cs-panel--terra .cs-wheel-fill { stroke: rgba(243,234,220,0.7); }
+.cs-panel--terra .cs-wheel-text { fill: rgba(243,234,220,0.6); }
+.cs-panel--terra .cs-wheel-center { fill: rgba(243,234,220,0.08); stroke: rgba(243,234,220,0.2); }
+
+.cs-panel--cream .cs-text-light { color: rgba(6, 47, 61, 0.45); }
+.cs-panel--cream .cs-text-main  { color: #062F3D; }
+.cs-panel--cream .cs-text-accent{ color: #B64524; }
+.cs-panel--cream .cs-text-body  { color: rgba(6, 47, 61, 0.6); }
+.cs-panel--cream .cs-tag        { background: rgba(6,47,61,0.06); color: rgba(6,47,61,0.6); border-color: rgba(6,47,61,0.1); }
+.cs-panel--cream .cs-btn        { background: #062F3D; color: #F3EADC; }
+.cs-panel--cream .cs-btn:hover  { background: #0a4258; }
+.cs-panel--cream .cs-divider    { background: #B64524; }
+.cs-panel--cream .cs-wheel-ring { stroke: rgba(6,47,61,0.12); }
+.cs-panel--cream .cs-wheel-fill { stroke: #B64524; }
+.cs-panel--cream .cs-wheel-text { fill: rgba(6,47,61,0.5); }
+.cs-panel--cream .cs-wheel-center { fill: rgba(6,47,61,0.04); stroke: rgba(6,47,61,0.1); }
+
+/* ── Text elements ── */
+.cs-eyebrow {
+  font-family: var(--font-body);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+
+.cs-product-name {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 4.5vw, 4rem);
+  letter-spacing: 0.04em;
+  line-height: 1.0;
+  margin: 0;
+}
+
+.cs-notes-label {
+  font-family: var(--font-body);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.cs-notes-value {
+  font-family: var(--font-script);
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-top: 0.15rem;
+}
+
+.cs-divider {
+  width: 32px;
+  height: 1px;
+}
+
+.cs-body {
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  line-height: 1.8;
+  max-width: 38ch;
+}
+
+/* ── Tags ── */
+.cs-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.cs-tag {
+  font-family: var(--font-body);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.35rem 0.8rem;
+  border: 1px solid transparent;
+  transition: opacity 0.2s;
+}
+
+/* ── Bottom row: wheel + CTA ── */
+.cs-bottom-row {
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+  margin-top: 0.5rem;
+}
+
+/* ── Flavor wheel SVG ── */
+.cs-wheel {
+  width: 90px;
+  height: 90px;
+  flex-shrink: 0;
+}
+
+/* ── CTA Button ── */
+.cs-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-body);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  border: none;
+  padding: 0.85rem 2rem;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.25s ease, transform 0.2s ease;
+  flex-shrink: 0;
+}
+
+.cs-btn:hover {
+  transform: translateY(-2px);
+}
+
+/* ── Panel index indicator ── */
+.cs-indicator {
+  position: absolute;
+  right: 2rem;
+  bottom: 2rem;
+  display: flex;
+  gap: 0.5rem;
+  z-index: 10;
+}
+
+.cs-indicator-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  border: 1px solid rgba(243, 234, 220, 0.4);
+  background: transparent;
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+.cs-indicator-dot.is-active {
+  background: #F3EADC;
+  border-color: #F3EADC;
+}
+
+.cs-panel--cream .cs-indicator-dot {
+  border-color: rgba(6, 47, 61, 0.3);
+}
+
+.cs-panel--cream .cs-indicator-dot.is-active {
+  background: #062F3D;
+  border-color: #062F3D;
+}
+
+/* ── Panel number (large decorative) ── */
+.cs-panel-number {
+  position: absolute;
+  top: 3rem;
+  right: 4rem;
+  font-family: var(--font-display);
+  font-size: 10rem;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+  z-index: 1;
+}
+
+.cs-panel--navy .cs-panel-number { color: rgba(243,234,220,0.03); }
+.cs-panel--terra .cs-panel-number { color: rgba(243,234,220,0.05); }
+.cs-panel--cream .cs-panel-number { color: rgba(6,47,61,0.04); }
+
+/* ── Scroll progress hint ── */
+.cs-scroll-progress {
+  position: absolute;
+  left: 2rem;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  z-index: 10;
+}
+
+.cs-scroll-progress-label {
+  font-family: var(--font-body);
+  font-size: 0.5rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  writing-mode: vertical-rl;
+}
+
+.cs-panel--navy .cs-scroll-progress-label,
+.cs-panel--terra .cs-scroll-progress-label { color: rgba(243,234,220,0.3); }
+.cs-panel--cream .cs-scroll-progress-label  { color: rgba(6,47,61,0.3); }
+
+.cs-scroll-progress-track {
+  width: 1px;
+  height: 60px;
+}
+
+.cs-panel--navy .cs-scroll-progress-track,
+.cs-panel--terra .cs-scroll-progress-track {
+  background: rgba(243,234,220,0.15);
+}
+
+.cs-panel--cream .cs-scroll-progress-track {
+  background: rgba(6,47,61,0.12);
+}
+
+.cs-scroll-progress-fill {
+  width: 100%;
+  background: #B64524;
+  transition: height 0.1s linear;
+}
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+  .cs-panel {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr auto;
+    padding: 0;
+  }
+
+  .cs-panel__img-col {
+    padding: 6rem 2rem 1rem;
+  }
+
+  .cs-panel__img-wrap {
+    max-width: 220px;
+    aspect-ratio: 2 / 3;
+  }
+
+  .cs-panel__text-col {
+    padding: 1rem 2rem 4rem;
+    gap: 0.8rem;
+  }
+
+  .cs-product-name {
+    font-size: 2rem;
+  }
+
+  .cs-scroll-progress {
+    display: none;
+  }
+
+  .cs-panel-number {
+    font-size: 6rem;
+    top: 1rem;
+    right: 1.5rem;
+  }
+
+  .cs-bottom-row {
+    flex-wrap: wrap;
+    gap: 1.5rem;
+  }
+
+  .cs-wheel {
+    width: 70px;
+    height: 70px;
+  }
+}
+
+@media (max-width: 480px) {
+  .cs-panel__text-col {
+    padding: 0.5rem 1.5rem 3rem;
+  }
+
+  .cs-body {
+    font-size: 0.82rem;
+  }
+}
