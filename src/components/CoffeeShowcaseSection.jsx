@@ -11,13 +11,14 @@ const COFFEES = [
     id: 'paraiso-2',
     theme: 'navy',
     eyebrow: 'Café Especial',
-    name: 'Paraíso 2',
+    name: 'Paraíso 2 Natural',
     notesLabel: 'Notas',
-    notes: 'Chocolate, Trufado, Caramelo & Mel',
+    notes: 'Baunilha, Mel e Caramelo',
     description:
       'Um café equilibrado e envolvente, com camadas de doçura e acidez cítrica que se destacam em perfeita harmonia. Corpo sedoso e final prolongado, com doçura marcante.',
-    tags: ['Chocolate', 'Trufado', 'Doce', 'Caramelo', 'Mel', 'Baunilha', 'Cítrico'],
+    tags: ['Baunilha', 'Mel', 'Caramelo'],
     img: '/images/cafes/paraiso-2.png',
+    link: 'https://www.cafevespasiano.com.br/cafe-torrado-em-graos/cafe-especial-vespasiano-em-graos-250-gramas-paraiso-2-amarelo',
     flavorData: [
       { label: 'Doçura', value: 0.90 },
       { label: 'Corpo', value: 0.85 },
@@ -38,6 +39,7 @@ const COFFEES = [
       'Doçura intensa e corpo encorpado, marcado por notas de chocolate e frutas escuras, com nuances de grãos e pão doce. Final longo e aveludado.',
     tags: ['Chocolate', 'Trufado', 'Doce', 'Grãos/Cereais', 'Mel', 'Pão Doce'],
     img: '/images/cafes/icatu-vermelho-natural.png',
+    link: 'https://www.cafevespasiano.com.br/cafe-torrado-em-graos/cafe-especial-vespasiano-torrado-em-graos-250g',
     flavorData: [
       { label: 'Doçura', value: 0.92 },
       { label: 'Corpo', value: 0.88 },
@@ -51,13 +53,14 @@ const COFFEES = [
     id: 'icatu-vermelho-cd',
     theme: 'cream',
     eyebrow: 'Café Especial',
-    name: 'Icatu Vermelho CD',
+    name: 'Icatu Vermelho Cereja Descascado',
     notesLabel: 'Notas',
     notes: 'Caramelo, Baunilha & Torrone',
     description:
       'Doçura elegante e textura cremosa, com notas de caramelo e baunilha que se equilibram com o toque delicado de torrone. Final suave e persistente.',
     tags: ['Doce', 'Torrone', 'Caramelo', 'Baunilha'],
     img: '/images/cafes/icatu-vermelho-cd.png',
+    link: 'https://www.cafevespasiano.com.br/cafe-torrado-250g/cafe-especial-vespasiano-250-gramas-caramelo',
     flavorData: [
       { label: 'Doçura', value: 0.78 },
       { label: 'Corpo', value: 0.68 },
@@ -187,7 +190,12 @@ function CoffeePanel({ coffee, index, activeIndex }) {
 
         <div className="cs-bottom-row">
           <FlavorWheel data={coffee.flavorData} theme={coffee.theme} />
-          <a href="#" className="cs-btn" onClick={(e) => e.preventDefault()}>
+          <a
+            href={coffee.link || '#'}
+            className="cs-btn"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             Saiba Mais
           </a>
         </div>

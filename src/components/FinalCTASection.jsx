@@ -55,9 +55,10 @@ function FinalCTASection() {
         {/* Right: buttons */}
         <div className="final-cta__actions">
           <a
-            href="#"
+            href="https://www.cafevespasiano.com.br/"
             className="final-cta__btn final-cta__btn--primary"
-            onClick={(e) => e.preventDefault()}
+            target="_blank"
+            rel="noopener noreferrer"
           >
             <ShoppingBag size={16} strokeWidth={1.5} />
             Comprar no E-Commerce
