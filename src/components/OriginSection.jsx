@@ -66,8 +66,8 @@ const SLIDES = [
     ],
     closing: 'Terra fértil, café especial.',
     sig: 'Fazenda Bela Vista',
-    img: '/images/origem-vespasiano.png',
-    imgAlt: 'Fazenda Bela Vista',
+    img: '/images/fazenda-bela-vista.jpg',
+    imgAlt: 'Fazenda Bela Vista — terreiro de secagem',
   },
   {
     id: 'regiao',
@@ -79,8 +79,8 @@ const SLIDES = [
     ],
     closing: 'Origem que se sente na xícara.',
     sig: 'Divinolândia – SP',
-    img: '/images/regiao-vulcanica.jpg',
-    imgAlt: 'Região Vulcânica — Divinolândia SP',
+    img: '/images/nossa-regiao.jpg',
+    imgAlt: 'Florada do cafezal — Região Vulcânica',
   },
 ];
 
