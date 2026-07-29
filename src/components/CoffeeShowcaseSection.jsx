@@ -228,8 +228,9 @@ function CoffeeShowcaseSection() {
     if (!wrapper || !stage || panels.length < 3) return;
 
     // Each panel starts hidden except the first
-    gsap.set(panels[1], { opacity: 0, yPercent: 8 });
-    gsap.set(panels[2], { opacity: 0, yPercent: 8 });
+    // Also disable pointer-events on hidden panels so buttons aren't blocked
+    gsap.set(panels[1], { opacity: 0, yPercent: 8, pointerEvents: 'none' });
+    gsap.set(panels[2], { opacity: 0, yPercent: 8, pointerEvents: 'none' });
 
     const ctx = gsap.context(() => {
       // Total scroll distance — 1.4vh feels snappy but still intentional
@@ -251,10 +252,11 @@ function CoffeeShowcaseSection() {
         },
       });
 
-      // Panel 0 → 1 transition (at 33% of scroll)
+      // Panel 0 → 1 transition
       tl.to(panels[0], {
         opacity: 0,
         yPercent: -6,
+        pointerEvents: 'none',
         duration: 1,
         ease: 'power2.inOut',
       }, 0.5);
@@ -262,14 +264,16 @@ function CoffeeShowcaseSection() {
       tl.to(panels[1], {
         opacity: 1,
         yPercent: 0,
+        pointerEvents: 'auto',
         duration: 1,
         ease: 'power2.inOut',
       }, 0.5);
 
-      // Panel 1 → 2 transition (at 66% of scroll)
+      // Panel 1 → 2 transition
       tl.to(panels[1], {
         opacity: 0,
         yPercent: -6,
+        pointerEvents: 'none',
         duration: 1,
         ease: 'power2.inOut',
       }, 1.5);
@@ -277,6 +281,7 @@ function CoffeeShowcaseSection() {
       tl.to(panels[2], {
         opacity: 1,
         yPercent: 0,
+        pointerEvents: 'auto',
         duration: 1,
         ease: 'power2.inOut',
       }, 1.5);
